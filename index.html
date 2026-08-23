@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaushal Jha — ML-CFD Researcher · Porous Media · HPC</title>
+  <meta name="description" content="Kaushal Jha is a PhD researcher using CFD, machine learning, porous media simulation, LBM, hydrology, and HPC to build fast scientific surrogates for subsurface flow.">
+  <meta property="og:title" content="Kaushal Jha — PhD Researcher · ML × CFD">
+  <meta property="og:description" content="PhD researcher at Colorado School of Mines building machine-learning surrogates for CFD, LBM, porous media, and hydrology workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./images/optimized/My_image-900.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kaushal Jha",
+    "url": "https://warxchampion.github.io/",
+    "jobTitle": "PhD Researcher",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Colorado School of Mines"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Mandi"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Dr. A.P.J. Abdul Kalam Technical University"
+      }
+    ],
+    "knowsAbout": [
+      "Computational Fluid Dynamics",
+      "Machine Learning",
+      "Porous Media",
+      "Lattice Boltzmann Method",
+      "Hydrology",
+      "High Performance Computing",
+      "Radiative Heat Transfer"
+    ],
+    "sameAs": [
+      "https://github.com/WaRxChaMpioN",
+      "https://www.linkedin.com/in/kaushal-jha892/"
+    ],
+    "subjectOf": {
+      "@type": "ResearchProject",
+      "name": "Machine-learning surrogates for porous media flow",
+      "description": "3D CNN surrogates for Lattice Boltzmann velocity prediction in CT-scanned porous media using HPC workflows."
+    }
+  }
+  </script>
+
+  <!-- Favicon: KJ monogram via SVG data URI -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23246b9f'/><text x='50%' y='52%' dominant-baseline='central' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='14' fill='white'>KJ</text></svg>">
+
+  <!-- UPGRADE 2: Inline theme script — applies saved theme before first paint, prevents flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('kj-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Lora (serif) + Inter (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <link rel="stylesheet" href="style.css?v=20260418-cfd-legend-align">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <!-- Section progress gives orientation without adding another heavy animation layer. -->
+  <nav id="section-progress" aria-label="Section progress"></nav>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Kaushal Jha — Home">KJ</a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about"    class="nav-link">About</a></li>
+        <li><a href="#timeline" class="nav-link">Timeline</a></li>
+        <li><a href="#research" class="nav-link">Research</a></li>
+        <li><a href="#selected-work" class="nav-link">Selected Work</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#blog"     class="nav-link">Blog</a></li>
+        <li><a href="#cv"       class="nav-link">CV</a></li>
+        <li><a href="#contact"  class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Command palette hint — desktop only -->
+      <button id="cmd-hint" aria-label="Open command palette" title="Command palette (⌘K)">⌘K</button>
+
+      <!-- Dark mode toggle — moon = go dark, sun = go light -->
+      <button id="theme-toggle" aria-label="Switch to dark mode">
+        <i data-lucide="moon" aria-hidden="true"></i>
+      </button>
+
+      <button class="hamburger" id="hamburger"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="nav-links">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ══════════════════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════════════════ -->
+    <section id="hero" aria-label="Hero introduction">
+
+      <!-- Animated flow-field canvas — fluid streamlines matching CFD/research theme -->
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content" data-parallax="0.16">
+        <p class="hero-location">Colorado School of Mines · Golden, CO</p>
+        <h1 class="hero-name">Kaushal Jha</h1>
+        <p class="hero-tagline">
+          I build fast 3D flow-field surrogates for porous media prediction using physics-aware machine learning and LBM data.
+        </p>
+        <p class="hero-subtext">
+          My work turns expensive pore-scale CFD into scalable neural models that preserve velocity structure,
+          continuity, and uncertainty-relevant details for hydrology and subsurface engineering.
+        </p>
+        <div class="hero-highlights" aria-label="Key research highlights">
+          <div class="hero-highlight">
+            <span class="highlight-value">R² 0.85 · 64³</span>
+            <span class="highlight-label">Best ML-LBM model</span>
+          </div>
+          <div class="hero-highlight">
+            <span class="highlight-value">Wendian HPC</span>
+            <span class="highlight-label">Training and data pipeline</span>
+          </div>
+          <div class="hero-highlight">
+            <span class="highlight-value">4 works</span>
+            <span class="highlight-label">Published / submitted</span>
+          </div>
+        </div>
+        <!-- Secondary animation: kept as a small status line so the hero story stays dominant. -->
+        <div class="hero-typing" aria-live="polite" aria-label="Current research focus">
+          <span class="typing-prefix">Current thread:</span>
+          <span id="typed-text"></span><span class="cursor" aria-hidden="true">|</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#research" class="btn btn-primary">View Research</a>
+          <a href="PhD%20Resume.pdf" class="btn btn-outline" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Animated scroll-down arrow -->
+      <a href="#about" class="scroll-arrow" aria-label="Scroll to About section">
+        <i data-lucide="chevron-down" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         ABOUT
+    ══════════════════════════════════════════════════════ -->
+    <section id="about" class="section fade-in-section" aria-labelledby="about-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="about-heading">About</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-grid">
+
+          <!-- Bio text -->
+          <div class="about-text">
+            <p class="about-bio">
+              I came into research through mechanical engineering: first through thermodynamics and fluid
+              mechanics, then through the uncomfortable realization that the most interesting engineering
+              questions rarely fit inside a clean textbook boundary condition.
+            </p>
+            <p class="about-bio">
+              At IIT Mandi, that curiosity became radiation and porous media: Monte Carlo ray tracing,
+              OpenFOAM, and TPMS solar absorbers where heat transfer, geometry, and numerical modeling all
+              had to agree. That work taught me how much scientific progress depends on making simulations
+              both physically faithful and computationally usable.
+            </p>
+            <p class="about-bio">
+              Now at Colorado School of Mines with <strong>Dr. Serveh Kamrava</strong>, I work on ML-CFD
+              for subsurface flow. My focus is building 3D CNN surrogates that learn velocity fields from
+              pore geometry and Lattice Boltzmann data, so researchers can explore flow behavior without
+              paying the full cost of every CFD solve.
+            </p>
+            <div class="research-vision">
+              <h3>Research Vision</h3>
+              <p>
+                Long-term, I want to build trustworthy scientific ML systems for multiscale flow: models
+                that are fast enough for screening and inverse design, accurate enough to respect physics,
+                and transparent enough that hydrologists, CFD researchers, and engineers can use them with
+                confidence.
+              </p>
+            </div>
+            <p class="about-beyond">
+              <strong>Outside the lab:</strong> I grew up in Delhi, but Himachal Pradesh became the place
+              that shaped how I think. Mountains made patience practical. When I am not debugging Wendian
+              jobs, I am usually hiking in Colorado, lifting, or playing badminton.
+            </p>
+
+            <!-- UPGRADE 9: Currently box — live status feel with pulsing dot + new checkpoint item -->
+            <div class="currently-box" aria-label="Current activities">
+              <h3 class="currently-title">
+                <span class="live-dot" aria-hidden="true"></span>Currently
+              </h3>
+              <ul class="currently-list">
+                <li>
+                  <i data-lucide="cpu" aria-hidden="true"></i>
+                  Running ML-LBM experiments on Wendian HPC
+                </li>
+                <li>
+                  <i data-lucide="book-open" aria-hidden="true"></i>
+                  Reading: <em>[add your current read here]</em>
+                </li>
+                <li>
+                  <i data-lucide="mountain" aria-hidden="true"></i>
+                  Hiking: Exploring Colorado Rockies
+                </li>
+                <!-- New checkpoint status item -->
+                <li>
+                  <i data-lucide="flask-conical" aria-hidden="true"></i>
+                  Best checkpoint: <em>ckpt-16, R² = 0.85, ~510 epochs</em>
+                </li>
+              </ul>
+            </div>
+
+            <!-- UPGRADE 4: Skill bars replacing flat tag cloud -->
+            <div class="skills-section">
+              <h3 class="skills-title">Technical Skills</h3>
+              <!-- Each .skill-bar is populated and animated by initSkillBars() in script.js -->
+              <div class="skills-bars" aria-label="Skill proficiency">
+                <div class="skill-bar" data-skill="Python / NumPy / SciPy" data-pct="95"></div>
+                <div class="skill-bar" data-skill="TensorFlow / Keras" data-pct="88"></div>
+                <div class="skill-bar" data-skill="OpenFOAM / CFD" data-pct="85"></div>
+                <div class="skill-bar" data-skill="ANSYS Fluent / MCRT" data-pct="82"></div>
+                <div class="skill-bar" data-skill="HPC / Slurm" data-pct="80"></div>
+                <div class="skill-bar" data-skill="XGBoost / scikit-learn" data-pct="78"></div>
+                <div class="skill-bar" data-skill="C / C++ / MATLAB" data-pct="70"></div>
+                <div class="skill-bar" data-skill="Git / LaTeX" data-pct="90"></div>
+              </div>
+              <!-- Additional tool tags for quick scanning -->
+              <div class="skill-tags" role="list" aria-label="Additional tools">
+                <span class="skill-tag" role="listitem">LBM</span>
+                <span class="skill-tag" role="listitem">MCRT</span>
+                <span class="skill-tag" role="listitem">Pandas</span>
+                <span class="skill-tag" role="listitem">Slurm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo column -->
+          <div class="about-photo-col">
+            <div class="photo-wrapper">
+              <img src="./images/optimized/My_image-900.jpg"
+                   alt="Kaushal Jha"
+                   class="profile-photo"
+                   width="746"
+                   height="900"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+            <div class="photo-caption">
+              <p>Kaushal Jha</p>
+              <p class="muted">PhD Researcher · CSM</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         UPGRADE 8: STATS COUNTER STRIP
+         Between About and Research — blue metric band with animated counters.
+    ══════════════════════════════════════════════════════ -->
+    <div class="stats-strip fade-in-section" aria-label="Key statistics">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-target="4" data-suffix="+">0</span>
+          <span class="stat-label">Publications</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="3" data-suffix="">0</span>
+          <span class="stat-label">Active Research Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="0.85" data-suffix="" data-decimals="2">0</span>
+          <span class="stat-label">Best Model R²</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="15331" data-suffix="">0</span>
+          <span class="stat-label">Pipeline Records Classified</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         ACADEMIC TIMELINE
+         Visual journey: AKTU → IIT Mandi → CSM
+    ══════════════════════════════════════════════════════ -->
+    <section id="timeline" class="section fade-in-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="timeline-heading">Journey</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+        <p class="section-intro">From a mechanical engineering student in UP to building ML models for fluid dynamics in Colorado.</p>
+
+        <div class="timeline" role="list">
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-marker" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-year">2019 – 2023</span>
+                <span class="status-badge badge-gray">Undergraduate</span>
+              </div>
+              <h3 class="timeline-title">B.Tech, Mechanical Engineering</h3>
+              <p class="timeline-org">AKTU — Dr. A.P.J. Abdul Kalam Technical University</p>
+              <p class="timeline-desc">Foundation in thermodynamics, fluid mechanics, and manufacturing. CGPA 7.51/10. Developed interest in simulation and heat transfer that would drive the next chapter.</p>
+              <div class="timeline-tags">
+                <span class="tag">Thermodynamics</span>
+                <span class="tag">Fluid Mechanics</span>
+                <span class="tag">Manufacturing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-marker" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-year">2023 – 2025</span>
+                <span class="status-badge badge-amber">Research</span>
+              </div>
+              <h3 class="timeline-title">M.Tech (Research), Computational Mechanics</h3>
+              <p class="timeline-org">IIT Mandi · Advisor: Dr. Pradeep Kumar · CGPA 8.0/10</p>
+              <p class="timeline-desc">Pore-scale radiation modeling in TPMS volumetric solar receivers. Developed MCRT simulations in ANSYS Fluent and homogenized OpenFOAM models. Poster won first prize in thermal domain, Nov 2024.</p>
+              <div class="timeline-tags">
+                <span class="tag">MCRT</span>
+                <span class="tag">OpenFOAM</span>
+                <span class="tag">TPMS</span>
+                <span class="tag">Solar Energy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--active" role="listitem">
+            <div class="timeline-marker" aria-hidden="true">
+              <div class="timeline-dot timeline-dot--active"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-year">Jan 2026 – present</span>
+                <span class="status-badge badge-green">Active</span>
+              </div>
+              <h3 class="timeline-title">PhD, Hydrology / Mechanical Engineering</h3>
+              <p class="timeline-org">Colorado School of Mines · Advisor: Dr. Serveh Kamrava · Golden, CO</p>
+              <p class="timeline-desc">Building 3D CNN surrogates for Lattice Boltzmann simulations in porous media. Best model: R² = 0.85 at 64³ resolution on Wendian HPC. Working toward a three-paper dissertation.</p>
+              <div class="timeline-tags">
+                <span class="tag">ML-LBM</span>
+                <span class="tag">3D CNN</span>
+                <span class="tag">HPC</span>
+                <span class="tag">TensorFlow</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         RESEARCH & PUBLICATIONS
+    ══════════════════════════════════════════════════════ -->
+    <section id="research" class="section section-alt" aria-labelledby="research-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="research-heading">Research</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Case studies in ML-CFD, porous media, radiation modeling, and scientific computing. Each project is framed by the problem, method, quantitative result, and research value.
+        </p>
+
+        <div class="research-cards">
+
+          <!-- Case-study research cards: visual preview + structured evidence + expandable technical notes. -->
+
+          <!-- ML-LBM 3D card -->
+          <article class="research-card fade-in-section"
+                   id="research-ml-lbm-3d"
+                   aria-label="PhD Research: CNN Surrogate for 3D Porous Media Flow">
+            <figure class="research-media">
+              <img class="research-gallery-main"
+                   src="./assets/research/ml-lbm.png"
+                   alt="3D porous media geometry for ML-LBM surrogate"
+                   loading="lazy"
+                   decoding="async">
+              <div class="research-gallery-thumbs" aria-label="3D ML-LBM result thumbnails">
+                <button type="button" class="gallery-thumb active"
+                        data-full="./assets/research/ml-lbm.png"
+                        data-alt="3D porous media geometry for ML-LBM surrogate">
+                  <img src="./assets/research/ml-lbm.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-3d-velocity.png"
+                        data-alt="3D porous geometry with LBM vs CNN velocity comparison, sample 906">
+                  <img src="./assets/research/ml-lbm-3d-velocity.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-3d-sample-912.png"
+                        data-alt="3D LBM vs CNN velocity comparison, sample 912">
+                  <img src="./assets/research/ml-lbm-3d-sample-912.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-3d-sample-937.png"
+                        data-alt="3D LBM vs CNN velocity comparison, sample 937">
+                  <img src="./assets/research/ml-lbm-3d-sample-937.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-3d-sample-977.png"
+                        data-alt="3D LBM vs CNN velocity comparison, sample 977">
+                  <img src="./assets/research/ml-lbm-3d-sample-977.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-3d-accuracy.png"
+                        data-alt="3D ML-LBM training and validation accuracy curves, checkpoint 23">
+                  <img src="./assets/research/ml-lbm-3d-accuracy.png" alt="" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <figcaption>Pore geometry, LBM vs CNN velocity comparisons across fractured and plain samples (906–977), and training accuracy curves (checkpoint 23, 64³ domain).</figcaption>
+            </figure>
+            <div class="research-card-header">
+              <span class="status-badge badge-green">Active · PhD Research</span>
+            </div>
+            <h3 class="research-card-title">
+              3D CNN Surrogate for Porous Media Flow — D3Q19 LBM
+            </h3>
+            <dl class="case-study-grid">
+              <div>
+                <dt>Problem</dt>
+                <dd>Full 3D LBM simulations are prohibitively expensive for repeated pore-scale flow prediction across large geometry datasets.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>K4N8 encoder-decoder 3D CNN (~18M params) trained on EDT-normalised 64³ geometries and D3Q19 MRT-LBM velocity fields, with continuity physics loss (α = 0.1).</dd>
+              </div>
+              <div>
+                <dt>Results</dt>
+                <dd>Val loss 0.0076 at epoch 510, R² ≈ 0.85 on 64³ test set. Extends to fractured geometries (fBm fractures, Dwinanda &amp; Dharmawan 2025).</dd>
+              </div>
+              <div>
+                <dt>Impact</dt>
+                <dd>Enables fast 3D flow-field screening — including fractured sandstone — without a fresh LBM solve per geometry.</dd>
+              </div>
+            </dl>
+            <div class="research-tags" role="list" aria-label="Research tags">
+              <span class="tag" role="listitem">ML-LBM</span>
+              <span class="tag" role="listitem">3D CNN</span>
+              <span class="tag" role="listitem">D3Q19 MRT-LBM</span>
+              <span class="tag" role="listitem">Fractured Media</span>
+              <span class="tag" role="listitem">HPC</span>
+              <span class="tag" role="listitem">TensorFlow</span>
+            </div>
+            <div class="research-actions">
+              <a href="https://github.com/WaRxChaMpioN/ML-LBM-3D" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="github" aria-hidden="true"></i> ML-LBM-3D
+              </a>
+              <a href="#pub-ml-lbm" class="btn btn-outline btn-small">
+                <i data-lucide="file-text" aria-hidden="true"></i> Manuscript Status
+              </a>
+            </div>
+            <button class="card-expand-btn" aria-expanded="false" aria-controls="details-card-3d">
+              <span>Technical details</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="card-details" id="details-card-3d" aria-hidden="true">
+              <p>
+                <a href="https://github.com/WaRxChaMpioN/ML-LBM-3D" target="_blank" rel="noopener noreferrer"><strong>ML-LBM-3D</strong></a>:
+                D3Q19 MRT-LBM CUDA solver (CuPy, Zou-He pressure BCs), 3D correlated geometry generation via spectral Fourier method
+                (Cirpka &amp; Attinger 2003), and fractured geometry generation using fBm surfaces (Dwinanda &amp; Dharmawan 2025).
+                CNN architecture (K4N8, ~18M params) follows Wang et al. (2021); all solver and geometry code is original work.
+                Training on Wendian HPC (NVIDIA V100 32 GB), ~42 s/epoch.
+              </p>
+            </div>
+          </article>
+
+          <!-- ML-LBM 2D card -->
+          <article class="research-card fade-in-section"
+                   id="research-ml-lbm-2d"
+                   aria-label="Research: CNN Surrogate for 2D Porous Media Flow">
+            <figure class="research-media">
+              <img class="research-gallery-main"
+                   src="./assets/research/ml-lbm-2d-velocity.png"
+                   alt="2D porous geometry with LBM vs CNN velocity field comparison"
+                   loading="lazy"
+                   decoding="async">
+              <div class="research-gallery-thumbs" aria-label="2D ML-LBM result thumbnails">
+                <button type="button" class="gallery-thumb active"
+                        data-full="./assets/research/ml-lbm-2d-velocity.png"
+                        data-alt="2D porous geometry with LBM vs CNN velocity field comparison">
+                  <img src="./assets/research/ml-lbm-2d-velocity.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-2d-velocity2.png"
+                        data-alt="2D LBM vs CNN velocity comparison, second sample">
+                  <img src="./assets/research/ml-lbm-2d-velocity2.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-2d-velocity3.png"
+                        data-alt="2D LBM vs CNN velocity comparison, third sample">
+                  <img src="./assets/research/ml-lbm-2d-velocity3.png" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/ml-lbm-2d-permeability.png"
+                        data-alt="2D ML-LBM permeability scatter: CNN predicted vs LBM ground truth">
+                  <img src="./assets/research/ml-lbm-2d-permeability.png" alt="" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <figcaption>Pore geometry, LBM vs CNN velocity comparisons across test samples, and permeability scatter (R² &gt; 0.99, 256² domain).</figcaption>
+            </figure>
+            <div class="research-card-header">
+              <span class="status-badge badge-blue">Completed · Baseline Study</span>
+            </div>
+            <h3 class="research-card-title">
+              2D CNN Surrogate for Porous Media Flow — D2Q9 LBM
+            </h3>
+            <dl class="case-study-grid">
+              <div>
+                <dt>Problem</dt>
+                <dd>Establish a validated 2D ML-LBM baseline before extending to 3D, reproducing results of Wang et al. (2021) on 256² domains.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>K16N64 encoder-decoder 2D CNN (~200M params) trained on EDT-normalised 256² correlated porous geometries and D2Q9 LBM velocity fields.</dd>
+              </div>
+              <div>
+                <dt>Results</dt>
+                <dd>R² &gt; 0.99 on 256² test set, reproducing Wang et al. (2021) accuracy benchmarks.</dd>
+              </div>
+              <div>
+                <dt>Impact</dt>
+                <dd>Validated surrogate baseline and reusable geometry/solver pipeline that underpins the 3D extension.</dd>
+              </div>
+            </dl>
+            <div class="research-tags" role="list" aria-label="Research tags">
+              <span class="tag" role="listitem">ML-LBM</span>
+              <span class="tag" role="listitem">2D CNN</span>
+              <span class="tag" role="listitem">D2Q9 LBM</span>
+              <span class="tag" role="listitem">Porous Media</span>
+              <span class="tag" role="listitem">TensorFlow</span>
+            </div>
+            <div class="research-actions">
+              <a href="https://github.com/WaRxChaMpioN/ML-LBM-2D" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="github" aria-hidden="true"></i> ML-LBM-2D
+              </a>
+              <a href="#pub-ml-lbm" class="btn btn-outline btn-small">
+                <i data-lucide="file-text" aria-hidden="true"></i> Manuscript Status
+              </a>
+            </div>
+            <button class="card-expand-btn" aria-expanded="false" aria-controls="details-card-2d">
+              <span>Technical details</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="card-details" id="details-card-2d" aria-hidden="true">
+              <p>
+                <a href="https://github.com/WaRxChaMpioN/ML-LBM-2D" target="_blank" rel="noopener noreferrer"><strong>ML-LBM-2D</strong></a>:
+                D2Q9 LBM solver with Zou-He pressure BCs and Darcy permeability computation.
+                2D geometry generation via spectral Fourier method (Cirpka &amp; Attinger 2003, 256² domain, 10 000 samples).
+                CNN architecture (K16N64, ~200M params) follows Wang et al. (2021); all solver and geometry code is original work.
+                Serves as the validated baseline for the ongoing 3D extension.
+              </p>
+            </div>
+          </article>
+
+          <article class="research-card fade-in-section"
+                   id="research-tpms-radiation"
+                   aria-label="M.Tech Publication: Pore-Scale Radiation Modeling in TPMS Solar Receivers">
+            <figure class="research-media">
+              <img class="research-gallery-main"
+                   src="./assets/research/Streamlines%20Representative%20-pore%20scale-radiation.png"
+                   alt="Streamlines through a pore-scale radiation simulation"
+                   width="3840"
+                   height="2160"
+                   loading="lazy"
+                   decoding="async">
+              <div class="research-gallery-thumbs" aria-label="TPMS radiation plot thumbnails">
+                <button type="button" class="gallery-thumb active"
+                        data-full="./assets/research/Streamlines%20Representative%20-pore%20scale-radiation.png"
+                        data-alt="Streamlines through a pore-scale radiation simulation">
+                  <img src="./assets/research/optimized/tpms-streamlines-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/Temperature%20contour%20pore%20scale%20rad.png"
+                        data-alt="Temperature contour from pore-scale radiation simulation">
+                  <img src="./assets/research/optimized/tpms-temperature-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/Radiation%20Iso%20pore%20scale.png"
+                        data-alt="Radiation iso-surface from pore-scale model">
+                  <img src="./assets/research/optimized/tpms-radiation-iso-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/Irradiation%20openfoam%20isometric%20homogenised.png"
+                        data-alt="Homogenised OpenFOAM irradiation field">
+                  <img src="./assets/research/optimized/tpms-irradiation-openfoam-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/Porous%20Inlet%20pore%20scale.png"
+                        data-alt="Pore-scale porous inlet view">
+                  <img src="./assets/research/optimized/tpms-porous-inlet-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-thumb"
+                        data-full="./assets/research/Porous%20Outlet%20pore%20scale.png"
+                        data-alt="Pore-scale porous outlet view">
+                  <img src="./assets/research/optimized/tpms-porous-outlet-thumb.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+              </div>
+              <figcaption>Representative pore-scale and homogenised TPMS radiation plots from the OpenFOAM/MCRT workflow.</figcaption>
+            </figure>
+            <div class="research-card-header">
+              <span class="status-badge badge-amber">Under Review · Journal</span>
+            </div>
+            <h3 class="research-card-title">
+              Pore-Scale Radiation Modeling in TPMS-Based Volumetric Solar Receivers
+            </h3>
+            <dl class="case-study-grid">
+              <div>
+                <dt>Problem</dt>
+                <dd>Volumetric solar receivers need porous absorbers that capture radiation while controlling solid-fluid heat transfer.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Combine pore-scale MCRT in ANSYS Fluent with a homogenized OpenFOAM model for diamond TPMS absorbers.</dd>
+              </div>
+              <div>
+                <dt>Results</dt>
+                <dd>Journal manuscript resubmitted after 27 targeted revisions; poster won first prize in the thermal domain.</dd>
+              </div>
+              <div>
+                <dt>Impact</dt>
+                <dd>Connects geometry-resolved radiation physics to faster continuum-scale receiver analysis.</dd>
+              </div>
+            </dl>
+            <div class="research-tags" role="list" aria-label="Research tags">
+              <span class="tag" role="listitem">MCRT</span>
+              <span class="tag" role="listitem">OpenFOAM</span>
+              <span class="tag" role="listitem">TPMS</span>
+              <span class="tag" role="listitem">Solar Energy</span>
+              <span class="tag" role="listitem">Radiative Heat Transfer</span>
+            </div>
+            <div class="research-actions">
+              <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="github" aria-hidden="true"></i> GitHub Repos
+              </a>
+              <a href="#pub-tpms-radiation" class="btn btn-outline btn-small">
+                <i data-lucide="file-text" aria-hidden="true"></i> View Paper
+              </a>
+            </div>
+            <button class="card-expand-btn" aria-expanded="false" aria-controls="details-card2">
+              <span>Technical details</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="card-details" id="details-card2" aria-hidden="true">
+              <p>MCRT simulation of diamond-structured Al₂O₃ TPMS absorbers. Homogenized OpenFOAM model captures LTNE between solid and fluid phases. Validation emphasizes radiation-conduction coupling, effective thermal behavior, and receiver-scale transport relevance.</p>
+            </div>
+          </article>
+
+          <article class="research-card fade-in-section"
+                   id="research-pipeline-risk"
+                   aria-label="Collaboration: ML-Based Pipeline Risk Classification for ECMC Gathering Flowlines">
+            <figure class="research-media">
+              <img src="./assets/research/Pipeline-risk-matrix.png"
+                   alt="Risk classification matrix preview for gathering flowline machine learning"
+                   width="1195"
+                   height="905"
+                   loading="lazy"
+                   decoding="async">
+              <figcaption>Risk-label calibration preview from the pipeline integrity classification workflow.</figcaption>
+            </figure>
+            <div class="research-card-header">
+              <span class="status-badge badge-amber">In Preparation · SPE Journal</span>
+            </div>
+            <h3 class="research-card-title">
+              ML-Based Pipeline Risk Classification for ECMC Gathering Flowlines
+            </h3>
+            <dl class="case-study-grid">
+              <div>
+                <dt>Problem</dt>
+                <dd>Gathering flowline risk data are imbalanced, noisy, and difficult to convert into reliable integrity decisions.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Use XGBoost with BorderlineSMOTE, TomekLinks, isotonic calibration, and Monte Carlo failure probability.</dd>
+              </div>
+              <div>
+                <dt>Results</dt>
+                <dd>15,331 flowline records, 24:1 class imbalance, 10k Monte Carlo samples per failure-probability estimate.</dd>
+              </div>
+              <div>
+                <dt>Impact</dt>
+                <dd>Produces defensible Low/Medium/High/Severe labels for prioritizing pipeline integrity review.</dd>
+              </div>
+            </dl>
+            <div class="research-tags" role="list" aria-label="Research tags">
+              <span class="tag" role="listitem">XGBoost</span>
+              <span class="tag" role="listitem">SMOTE</span>
+              <span class="tag" role="listitem">Risk Classification</span>
+              <span class="tag" role="listitem">Pipeline Integrity</span>
+              <span class="tag" role="listitem">Monte Carlo</span>
+            </div>
+            <div class="research-actions">
+              <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="github" aria-hidden="true"></i> GitHub Repos
+              </a>
+              <a href="#pub-pipeline-risk" class="btn btn-outline btn-small">
+                <i data-lucide="file-text" aria-hidden="true"></i> Manuscript Status
+              </a>
+            </div>
+            <button class="card-expand-btn" aria-expanded="false" aria-controls="details-card3">
+              <span>Technical details</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="card-details" id="details-card3" aria-hidden="true">
+              <p>15,331 ECMC gathering flowlines, 24:1 class imbalance. Failure probability via Monte Carlo: μ_Pf = 2×MAOP, σ_Pf = 0.1×μ_Pf, 10k samples. PR-AUC as primary metric. PHMSA as external validation.</p>
+            </div>
+          </article>
+
+          <article class="research-card fade-in-section"
+                   id="research-laser-fog"
+                   aria-label="M.Tech Research: Laser-Fog Interaction for Long-Distance Visibility">
+            <figure class="research-media">
+              <img src="./assets/research/Tunneling_through_fog_iamge.png"
+                   alt="Tunneling through fog poster image showing laser-fog interaction"
+                   width="2342"
+                   height="1464"
+                   loading="lazy"
+                   decoding="async">
+              <figcaption>Laser-fog interaction visual from the tunneling-through-fog poster workflow.</figcaption>
+            </figure>
+            <div class="research-card-header">
+              <span class="status-badge badge-green">Active · M.Tech Research</span>
+            </div>
+            <h3 class="research-card-title">
+              Tunnelling Through Fog: Laser Visibility via Monte Carlo Ray Tracing
+            </h3>
+            <dl class="case-study-grid">
+              <div>
+                <dt>Problem</dt>
+                <dd>Fog reduces long-distance visibility through wavelength-dependent absorption and scattering.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Model refractive-index behavior for water and ice, then combine VOF, MCRT, and Mie phase functions.</dd>
+              </div>
+              <div>
+                <dt>Results</dt>
+                <dd>Mapped optical behavior across microwave, infrared, and visible regimes for droplet-scale simulations.</dd>
+              </div>
+              <div>
+                <dt>Impact</dt>
+                <dd>Supports better simulation of laser transmission in degraded-visibility environments.</dd>
+              </div>
+            </dl>
+            <div class="research-tags" role="list" aria-label="Research tags">
+              <span class="tag" role="listitem">MCRT</span>
+              <span class="tag" role="listitem">VOF</span>
+              <span class="tag" role="listitem">ANSYS Fluent</span>
+              <span class="tag" role="listitem">Mie Theory</span>
+              <span class="tag" role="listitem">Optics</span>
+            </div>
+            <div class="research-actions">
+              <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="github" aria-hidden="true"></i> GitHub Repos
+              </a>
+              <a href="./assets/research/Tunneling%20through%20fog%20poster.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="presentation" aria-hidden="true"></i> View Poster
+              </a>
+              <a href="./assets/research/Tunneling_through%20Fog_doc.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="file-text" aria-hidden="true"></i> View Report
+              </a>
+            </div>
+            <button class="card-expand-btn" aria-expanded="false" aria-controls="details-card4">
+              <span>Technical details</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="card-details" id="details-card4" aria-hidden="true">
+              <p>Complex refractive index analysis for ice and water across microwave, infrared, and visible spectra. Mie theory scattering phase functions for realistic fog droplet modeling.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <section id="selected-work" class="publications-list fade-in-section" aria-label="Selected work and publications">
+          <div class="selected-work-header">
+            <h3 class="pub-list-title">Selected Work</h3>
+            <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="github-inline-link">
+              <i data-lucide="github" aria-hidden="true"></i> GitHub Repos
+            </a>
+          </div>
+          <ol class="pub-entries">
+            <li class="pub-entry" id="pub-ml-lbm">
+              <span class="pub-title">3D CNN surrogates for Lattice Boltzmann velocity prediction in CT-derived porous media.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, S. Kamrava.</span>
+              <span class="pub-status">In progress · PhD dissertation paper.</span>
+              <a href="#research-ml-lbm" class="pub-doi">Project context</a>
+            </li>
+            <li class="pub-entry" id="pub-tpms-radiation">
+              <span class="pub-title">Investigating the role of radiation in porous medium for concentrated solar energy applications.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, S. S. Rathore, B. Mehta, P. Kumar.</span>
+              <span class="pub-status">Under review · journal manuscript.</span>
+              <a href="#research-tpms-radiation" class="pub-doi">Project context</a>
+            </li>
+            <li class="pub-entry" id="pub-pipeline-risk">
+              <span class="pub-title">Machine-learning risk classification for ECMC gathering flowlines.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, S. Kamrava.</span>
+              <span class="pub-status">In preparation · SPE journal manuscript.</span>
+              <a href="#research-pipeline-risk" class="pub-doi">Project context</a>
+            </li>
+            <li class="pub-entry" id="pub-effective-conductivity">
+              <span class="pub-title">Estimation of Effective Thermal Conductivity of Porous Medium for Volumetric Solar Receiver Cavity-like System.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, S. S. Rathore, B. Mehta, P. Kumar.</span>
+              <span class="pub-status">Submitted · IHMTC 2025.</span>
+              <a href="#research-tpms-radiation" class="pub-doi">Project context</a>
+            </li>
+            <li class="pub-entry" id="pub-welding-quality">
+              <span class="pub-title">Enhancing Resistance Spot Welding Weld Quality: A Comprehensive Analysis.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, S. K. Tamang, R. Kumar, B. Choudhary.</span>
+              <em>New Materials, Processing and Manufacturability</em>, Wiley, Ch. 5, Jul 2024.
+              <a href="https://doi.org/10.1002/9781394212736.ch5"
+                 target="_blank" rel="noopener noreferrer" class="pub-doi">doi:10.1002/9781394212736.ch5</a>
+            </li>
+            <li class="pub-entry" id="pub-portable-spot-welder">
+              <span class="pub-title">Design and Development of a Portable Resistance Spot Welding Machine for Small-Scale Industries.</span>
+              <span class="pub-authors"><strong>K. Jha</strong>, A. Jumde, G. Kumar et al.</span>
+              <em>Applied Mechanics and Materials</em>, Trans Tech, Feb 2024.
+              <a href="https://doi.org/10.4028/p-xcpkt9"
+                 target="_blank" rel="noopener noreferrer" class="pub-doi">doi:10.4028/p-xcpkt9</a>
+              <a href="#project-portable-spot-welder" class="pub-doi">Project context</a>
+              <a href="./assets/research/optimized/design-patent-1400.jpg"
+                 target="_blank" rel="noopener noreferrer"
+                 class="pub-patent-inline"
+                 aria-label="View design patent certificate granted March 2026">
+                <i data-lucide="award" aria-hidden="true"></i>
+                Design Patent granted · Mar 2026
+              </a>
+            </li>
+          </ol>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         PROJECTS / CODE
+    ══════════════════════════════════════════════════════ -->
+    <section id="projects" class="section fade-in-section" aria-labelledby="projects-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Tools, pipelines, and experiments — things I've built along the way.
+        </p>
+
+        <div class="projects-grid">
+
+          <article class="project-card fade-in-section" aria-label="Project: HPC Monitor Daemon">
+            <div class="project-card-icon" aria-hidden="true">
+              <i data-lucide="activity"></i>
+            </div>
+            <h3 class="project-card-title">HPC Monitor Daemon</h3>
+            <p class="project-card-desc">
+              Autonomous Python daemon on MacBook Air M4 that monitors Slurm jobs on Wendian HPC
+              cluster, detects training stagnation, auto-restarts runs, and delivers Claude AI summaries.
+            </p>
+            <div class="project-tags" role="list" aria-label="Project tags">
+              <span class="tag" role="listitem">Python</span>
+              <span class="tag" role="listitem">HPC</span>
+              <span class="tag" role="listitem">Slurm</span>
+              <span class="tag" role="listitem">Automation</span>
+            </div>
+            <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View HPC Monitor Daemon related repositories on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i> GitHub Repos →
+            </a>
+          </article>
+
+          <article class="project-card fade-in-section" aria-label="Project: ML-LBM 3D Pipeline">
+            <div class="project-card-icon" aria-hidden="true">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3 class="project-card-title">ML-LBM 3D Pipeline</h3>
+            <p class="project-card-desc">
+              End-to-end TensorFlow pipeline for 3D CNN velocity surrogates on porous media. Custom
+              TFRecords, checkpoint management, physics-informed continuity loss, and paper-quality
+              3D visualization.
+            </p>
+            <div class="project-tags" role="list" aria-label="Project tags">
+              <span class="tag" role="listitem">TensorFlow</span>
+              <span class="tag" role="listitem">3D CNN</span>
+              <span class="tag" role="listitem">LBM</span>
+              <span class="tag" role="listitem">Scientific Viz</span>
+            </div>
+            <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ML-LBM 3D Pipeline related repositories on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i> GitHub Repos →
+            </a>
+          </article>
+
+          <article class="project-card fade-in-section" aria-label="Project: OpenFOAM CFD Solver">
+            <div class="project-card-icon" aria-hidden="true">
+              <i data-lucide="wind"></i>
+            </div>
+            <h3 class="project-card-title">OpenFOAM CFD Solver</h3>
+            <p class="project-card-desc">
+              Modified chtMultiRegionFoam and icoFoam for fluid-solid heat transfer. Includes DOM
+              radiation solver and Mie theory phase function for porous absorbers.
+            </p>
+            <div class="project-tags" role="list" aria-label="Project tags">
+              <span class="tag" role="listitem">OpenFOAM</span>
+              <span class="tag" role="listitem">CFD</span>
+              <span class="tag" role="listitem">C++</span>
+              <span class="tag" role="listitem">Heat Transfer</span>
+            </div>
+            <a href="https://github.com/WaRxChaMpioN?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View OpenFOAM CFD Solver related repositories on GitHub">
+              <i data-lucide="github" aria-hidden="true"></i> GitHub Repos →
+            </a>
+          </article>
+
+          <!-- Portable Resistance Spot Welder — B.Tech capstone, published + design patent -->
+          <article class="project-card fade-in-section" id="project-portable-spot-welder" aria-label="Project: Portable Resistance Spot Welder">
+
+            <!-- Image strip at top — shows the actual hardware -->
+            <div class="project-card-img-wrap">
+              <img
+                src="./assets/research/optimized/portable-spot-welding-1200.jpg"
+                alt="Portable resistance spot welding machine designed and built during B.Tech"
+                class="project-card-img"
+                width="1200"
+                height="1058"
+                loading="lazy"
+                decoding="async"
+              >
+              <!-- Design patent badge overlaid on image -->
+              <span class="project-patent-badge" aria-label="Design patent granted">
+                <i data-lucide="award" aria-hidden="true"></i>
+                Design Patent · Mar 2026
+              </span>
+            </div>
+
+            <h3 class="project-card-title">Portable Resistance Spot Welder</h3>
+            <p class="project-card-desc">
+              Designed and built a compact, low-cost resistance spot welding machine for small-scale
+              industries during B.Tech (2019–2023). Published in <em>Applied Mechanics and Materials</em>
+              (Trans Tech, Feb 2024) and granted a Design Patent in March 2026.
+            </p>
+
+            <div class="project-tags" role="list" aria-label="Project tags">
+              <span class="tag" role="listitem">Mechanical Design</span>
+              <span class="tag" role="listitem">Manufacturing</span>
+              <span class="tag" role="listitem">Prototyping</span>
+              <span class="tag" role="listitem">B.Tech Capstone</span>
+            </div>
+
+            <!-- Links row -->
+            <div class="project-links-row">
+              <a href="https://a360.co/3ES2Cdo"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-link"
+                 aria-label="View 3D model of the spot welder on Autodesk 360">
+                <i data-lucide="box" aria-hidden="true"></i> 3D Model →
+              </a>
+              <a href="https://doi.org/10.4028/p-xcpkt9"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-link"
+                 aria-label="Read published paper on the portable spot welder">
+                <i data-lucide="file-text" aria-hidden="true"></i> Paper →
+              </a>
+              <a href="./assets/research/optimized/design-patent-1400.jpg"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-link"
+                 aria-label="View granted design patent certificate">
+                <i data-lucide="award" aria-hidden="true"></i> Patent →
+              </a>
+            </div>
+
+          </article>
+
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════
+             INTERACTIVE CFD DEMO
+             Lid-driven cavity flow — vorticity-streamfunction solver
+             running live in the browser via canvas.
+        ══════════════════════════════════════════════════════ -->
+        <div class="cfd-demo fade-in-section" aria-label="Interactive CFD simulation">
+          <div class="cfd-demo-header">
+            <h3 class="cfd-demo-title">Live CFD: Lid-Driven Cavity Flow</h3>
+            <p class="cfd-demo-desc">
+              A real Navier-Stokes solver running in your browser. The top wall moves right at constant velocity,
+              driving a vortex. Adjust Reynolds number to see laminar → complex flow transition.
+              This is the same physics underlying my LBM research.
+            </p>
+          </div>
+          <div class="cfd-demo-controls">
+            <div class="cfd-control">
+              <label for="cfd-re">Reynolds number: <span id="cfd-re-val">100</span></label>
+              <input type="range" id="cfd-re" min="50" max="1000" value="100" step="50" aria-label="Reynolds number">
+            </div>
+            <div class="cfd-control">
+              <label for="cfd-viz">Visualize:</label>
+              <select id="cfd-viz" aria-label="Visualization mode">
+                <option value="velocity">Velocity magnitude</option>
+                <option value="vorticity">Vorticity (ω)</option>
+                <option value="streamlines">Streamlines</option>
+              </select>
+            </div>
+            <div class="cfd-buttons">
+              <button class="btn btn-primary" id="cfd-run">▶ Run</button>
+              <button class="btn btn-outline" id="cfd-reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="cfd-canvas-wrap">
+            <canvas id="cfd-canvas" aria-label="CFD simulation canvas"></canvas>
+            <div class="cfd-colorbar" aria-hidden="true">
+              <div class="cfd-colorbar-gradient" id="cfd-colorbar-gradient"></div>
+              <div class="cfd-colorbar-labels">
+                <span id="cfd-colorbar-max">High |u|</span>
+                <span id="cfd-colorbar-mid">Speed</span>
+                <span id="cfd-colorbar-min">Low |u|</span>
+              </div>
+            </div>
+          </div>
+          <p class="cfd-caption">Vorticity-streamfunction formulation on a <span id="cfd-grid-size">64×64</span> staggered grid. Re-solves from scratch when Reynolds number changes.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         BLOG / WRITING
+         Blog posts can be separate HTML files linked from here,
+         or a CMS like Forestry/Decap can be integrated later.
+    ══════════════════════════════════════════════════════ -->
+    <section id="blog" class="section fade-in-section section-alt" aria-labelledby="blog-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="blog-heading">Writing</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Notes on research, computation, and life in the mountains.
+        </p>
+
+        <!-- UPGRADE 5: Category filter bar — JS handles show/hide in initBlogFilter() -->
+        <div class="blog-filters" role="group" aria-label="Filter posts by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="research">Research</button>
+          <button class="filter-btn" data-filter="computing">Computing</button>
+          <button class="filter-btn" data-filter="outdoors">Outdoors</button>
+        </div>
+
+        <!-- UPGRADE 5: Blog cards now have data-category, data-read-time, and .read-time badge -->
+        <div class="blog-grid" id="blog-grid">
+
+          <!-- Post 1: Research — 8 min read -->
+          <article class="blog-card fade-in-section"
+                   data-category="research"
+                   data-read-time="8 min read"
+                   aria-label="Blog post: What I Learned Reproducing a Published ML-CFD Paper">
+            <div class="blog-card-header">
+              <span class="status-badge badge-green">Research</span>
+              <span class="read-time">8 min read</span>
+            </div>
+            <h3 class="blog-card-title">
+              What I Learned Reproducing a Published ML-CFD Paper
+            </h3>
+            <p class="blog-card-excerpt">
+              A hands-on account of reproducing Wang et al. 2021 — from deciphering sparse methods
+              sections to getting the data pipeline right on an HPC cluster.
+            </p>
+            <!-- Link to blog post: replace href with ./blog/reproducing-ml-cfd-paper.html when written -->
+            <a href="#" class="blog-read-more">Read more →</a>
+          </article>
+
+          <!-- Post 2: Computing — 6 min read -->
+          <article class="blog-card fade-in-section"
+                   data-category="computing"
+                   data-read-time="6 min read"
+                   aria-label="Blog post: HPC for Beginners: My First Month on a Cluster">
+            <div class="blog-card-header">
+              <span class="status-badge badge-gray">Computing</span>
+              <span class="read-time">6 min read</span>
+            </div>
+            <h3 class="blog-card-title">
+              HPC for Beginners: My First Month on a Cluster
+            </h3>
+            <p class="blog-card-excerpt">
+              Slurm, modules, scratch space, and why your laptop is not a supercomputer. A practical
+              guide for researchers new to high-performance computing.
+            </p>
+            <!-- Link to blog post: replace href with ./blog/hpc-for-beginners.html when written -->
+            <a href="#" class="blog-read-more">Read more →</a>
+          </article>
+
+          <!-- Post 3: Outdoors — 5 min read -->
+          <article class="blog-card fade-in-section"
+                   data-category="outdoors"
+                   data-read-time="5 min read"
+                   aria-label="Blog post: Hiking Chimney Gulch to Genesee">
+            <div class="blog-card-header">
+              <span class="status-badge badge-amber">Outdoors</span>
+              <span class="read-time">5 min read</span>
+            </div>
+            <h3 class="blog-card-title">
+              Hiking Chimney Gulch to Genesee: A 12-Mile Lesson in Persistence
+            </h3>
+            <p class="blog-card-excerpt">
+              The Rockies don't care about your timeline. Notes from a long day on the trail — and
+              what it taught me about pacing in research.
+            </p>
+            <!-- Link to blog post: replace href with ./blog/chimney-gulch-genesee.html when written -->
+            <a href="#" class="blog-read-more">Read more →</a>
+          </article>
+
+        </div>
+
+        <div class="blog-cta">
+          <a href="./blog/" class="btn btn-outline">View All Posts</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         CV / RESUME
+    ══════════════════════════════════════════════════════ -->
+    <section id="cv" class="section fade-in-section" aria-labelledby="cv-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="cv-heading">CV</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="cv-card">
+
+          <div class="cv-education">
+            <h3 class="cv-section-label">Education</h3>
+
+            <div class="cv-entry">
+              <div class="cv-entry-meta">
+                <span class="cv-degree">PhD, Hydrology</span>
+                <span class="cv-year">Jan 2026 – present</span>
+              </div>
+              <span class="cv-institution">Colorado School of Mines · Advisor: Dr. Serveh Kamrava</span>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-entry-meta">
+                <span class="cv-degree">M.Tech (Research), Computational Mechanics</span>
+                <span class="cv-year">Aug 2023 – Dec 2025</span>
+              </div>
+              <span class="cv-institution">IIT Mandi · Advisor: Dr. Pradeep Kumar · CGPA: 8.0/10</span>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-entry-meta">
+                <span class="cv-degree">B.Tech, Mechanical Engineering</span>
+                <span class="cv-year">Jun 2023</span>
+              </div>
+              <span class="cv-institution">Dr. A.P.J. Abdul Kalam Technical University (AKTU) · CGPA: 7.51/10</span>
+            </div>
+          </div>
+
+          <div class="cv-interests">
+            <h3 class="cv-section-label">Research Interests</h3>
+            <p class="cv-interests-text">
+              ML for CFD · Porous Media · Radiative Heat Transfer · HPC · Scientific Computing
+            </p>
+          </div>
+
+          <a href="PhD%20Resume.pdf" class="btn btn-primary btn-full" download>
+            <i data-lucide="download" aria-hidden="true"></i>
+            Download CV
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         CONTACT
+    ══════════════════════════════════════════════════════ -->
+    <section id="contact" class="section fade-in-section section-alt" aria-labelledby="contact-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+          <div class="section-divider" aria-hidden="true">
+            <svg width="140" height="22" viewBox="0 0 140 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="11" x2="50" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+              <path d="M58,20 L63,4 L68,20 L73,9 L78,16 L83,2 L88,17 L93,9 L98,20" stroke="#246b9f" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+              <line x1="106" y1="11" x2="140" y2="11" stroke="#c8d9e8" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          Open to research collaborations, industry internships, and conversations about ML × physics.
+        </p>
+
+        <div class="contact-grid">
+
+          <!-- Contact links -->
+          <div class="contact-info">
+            <div class="contact-item">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <a href="mailto:kaushal_jha@mines.edu">kaushal_jha@mines.edu</a>
+            </div>
+            <div class="contact-item">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+              <a href="https://www.linkedin.com/in/kaushal-jha892/"
+                 target="_blank" rel="noopener noreferrer">linkedin.com/in/kaushal-jha892</a>
+            </div>
+            <div class="contact-item">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+              <a href="https://github.com/WaRxChaMpioN"
+                 target="_blank" rel="noopener noreferrer">github.com/WaRxChaMpioN</a>
+            </div>
+            <div class="contact-item">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+              <a href="https://www.instagram.com/kaushal892jha/"
+                 target="_blank" rel="noopener noreferrer">instagram.com/kaushal892jha</a>
+            </div>
+          </div>
+
+          <!-- Contact form — UPGRADE 6: JS (initContactForm) handles validation + Formspree fetch -->
+          <!-- Replace YOUR_FORM_ID with your actual Formspree form ID -->
+          <form class="contact-form"
+                action="https://formspree.io/f/xyklevwa"
+                method="POST"
+                aria-label="Contact form"
+                id="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name"
+                     placeholder="Your name" autocomplete="name">
+              <span class="field-error" id="err-name" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email"
+                     placeholder="your@email.com" autocomplete="email">
+              <span class="field-error" id="err-email" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5"
+                        placeholder="What's on your mind?"></textarea>
+              <span class="field-error" id="err-message" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i data-lucide="send" aria-hidden="true"></i>
+              Send Message
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <div class="form-success" role="alert">
+              Message sent! I'll get back to you soon.
+            </div>
+            <div class="form-error-msg" role="alert">
+              Something went wrong. Please try again or email me directly.
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+
+    <!-- Topographic motif echoing the hero -->
+    <div class="footer-topo" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="xMidYMid slice"
+           xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#246b9f" stroke-width="1" opacity="0.1">
+          <path d="M0,35 C180,12 360,58 540,35 C720,12 900,58 1080,35 C1200,20 1340,42 1440,35"/>
+          <path d="M0,48 C180,25 360,68 540,48 C720,25 900,68 1080,48 C1200,33 1340,52 1440,46"/>
+          <path d="M0,22 C180,4  360,45 540,22 C720,4  900,45 1080,22 C1200,10 1340,30 1440,22"/>
+          <path d="M0,58 C180,38 360,75 540,58 C720,38 900,75 1080,58 C1200,45 1340,62 1440,56"/>
+          <path d="M0,12 C180,-4 360,32 540,12 C720,-4 900,32 1080,12 C1200,2  1340,18 1440,12"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="footer-content">
+      <p class="footer-name">Kaushal Jha · PhD Researcher · Colorado School of Mines</p>
+      <p class="footer-built">Built with care · Hosted on GitHub Pages</p>
+      <div class="footer-social">
+        <a href="https://github.com/WaRxChaMpioN"
+           target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/kaushal-jha892/"
+           target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/kaushal892jha/"
+           target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UPGRADE 7: Back to top button — appears after 400px scroll -->
+  <button id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ══════════════════════════════════════════════════════
+       COMMAND PALETTE
+       Triggered by Cmd+K (Mac) / Ctrl+K (Windows).
+  ══════════════════════════════════════════════════════ -->
+  <div id="cmd-palette-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div id="cmd-palette">
+      <div class="cmd-search-wrap">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="text" id="cmd-input" placeholder="Search sections, actions, or content…" autocomplete="off" spellcheck="false">
+        <kbd class="cmd-esc-hint">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20260418-cfd-streamline-legend"></script>
+</body>
+</html>
